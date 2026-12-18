@@ -21,10 +21,12 @@ whole repository inventory. An empty inventory, unmapped advisory, malformed
 interval, or failed paginated lookup blocks release rather than reporting a
 clean dependency.
 
-Four records have source-reviewed exclusions in
-`tools/sqlite_advisory_triage.json`: CVE-2026-39113 concerns the absent sqlar
-extension; CVE-2026-50812 and CVE-2026-50813 concern the disabled Session extension;
-CVE-2026-119586 concerns the command-line shell, which yoq does not compile or ship.
+Nine records have source-reviewed exclusions in
+`tools/sqlite_advisory_triage.json`. CVE-2026-39113 concerns the absent sqlar
+extension. CVE-2026-50812 and CVE-2026-50813 concern the disabled Session
+extension. CVE-2026-119586 concerns the command-line shell, which yoq does not
+compile or ship. CVE-2026-152923 and CVE-2026-154739 through CVE-2026-154742
+concern the FTS5 extension, which yoq does not use and does not compile.
 The review applies only to SQLite 3.54.1 and the recorded SHA-256 of `build.zig`.
 Changing the dependency version or build configuration invalidates this review.
 The reasons are printed by the gate; new unmapped records still block release.
