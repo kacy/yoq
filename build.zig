@@ -1,7 +1,7 @@
 const std = @import("std");
 
 // sqlite wrapper cache key - bump this when updating the vendored wrapper.
-const SQLITE_HASH = "sqlite-3.54.1-N-V-__8AAETTsABEodUZZFAyfdAm9hEyqBXuLw9pRSO0vFh9";
+const SQLITE_HASH = "sqlite-3.55.0-N-V-__8AAPRWtQD9EgYrDke0CIdhKw8pWf9S_s3ljxZ_gzhD";
 
 // Optional extensions such as FTS5 stay disabled because nothing uses them.
 // JSON functions are built into SQLite by default.
