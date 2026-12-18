@@ -3,6 +3,13 @@ const std = @import("std");
 // sqlite wrapper cache key - bump this when updating the vendored wrapper.
 const SQLITE_HASH = "sqlite-3.54.1-N-V-__8AAETTsABEodUZZFAyfdAm9hEyqBXuLw9pRSO0vFh9";
 
+// Optional extensions such as FTS5 stay disabled because nothing uses them.
+// JSON functions are built into SQLite by default.
+const sqlite_c_flags: []const []const u8 = &.{
+    "-std=c99",
+    "-DSQLITE_THREADSAFE=1",
+};
+
 /// check if we have a cached sqlite build matching current version
 fn hasCachedSqlite(b: *std.Build) bool {
     const hash_file = std.fs.cwd().openFile("vendor/prebuilt/sqlite.hash", .{}) catch return false;
@@ -49,20 +56,14 @@ fn addSqlite(module: *std.Build.Module, b: *std.Build) void {
             .link_libc = true,
         }),
     });
-    const c_flags: []const []const u8 = &.{
-        "-std=c99",
-        "-DSQLITE_THREADSAFE=1",
-        "-DSQLITE_ENABLE_FTS5",
-        "-DSQLITE_ENABLE_JSON1",
-    };
     sqlite_lib.root_module.addCSourceFile(.{
         .file = sqlite_upstream.path("sqlite3.c"),
-        .flags = c_flags,
+        .flags = sqlite_c_flags,
     });
     // zig-sqlite's workaround.c provides sqliteTransientAsDestructor
     sqlite_lib.root_module.addCSourceFile(.{
         .file = sqlite_dep.path("c/workaround.c"),
-        .flags = c_flags,
+        .flags = sqlite_c_flags,
     });
     sqlite_lib.root_module.addIncludePath(sqlite_upstream.path("."));
     sqlite_lib.root_module.addIncludePath(sqlite_dep.path("c"));
@@ -575,12 +576,7 @@ pub fn build(b: *std.Build) void {
 
     sqlite_lib.root_module.addCSourceFile(.{
         .file = sqlite_c_path,
-        .flags = &.{
-            "-std=c99",
-            "-DSQLITE_THREADSAFE=1",
-            "-DSQLITE_ENABLE_FTS5",
-            "-DSQLITE_ENABLE_JSON1",
-        },
+        .flags = sqlite_c_flags,
     });
 
     // create vendor/prebuilt directory
